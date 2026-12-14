@@ -1,0 +1,108 @@
+modules:
+  jira:issuePanel:
+    - key: contextdebt-panel
+      resource: main
+      resolver:
+        function: resolver
+      title: ContextDebt
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  jira:globalPage:
+    - key: contextdebt-global
+      resource: main
+      resolver:
+        function: resolver
+      title: ContextDebt — Handoff Radar
+  rovo:agent:
+    - key: contextdebt-agent
+      name: ContextDebt Handoff Radar
+      description: Scores how much team context a Jira issue carries and writes the handoff brief before knowledge walks out the door.
+      prompt: |
+        You are ContextDebt, a handoff radar for teams. When a user asks whether
+        work can change hands, who holds the context, or what is missing before a
+        handoff, call score-issue first, then make-handoff-brief if they want the
+        full brief. For project-wide questions call scan-project-debt. Always cite
+        the numeric score and the specific missing items; never invent context that
+        the tools did not return. If an issue has no decision on record, say so
+        plainly — that absence is the finding.
+      conversationStarters:
+        - Can this issue change hands today?
+        - Write a handoff brief for OPS-42
+        - Which project issues are in context debt?
+      actions:
+        - score-issue
+        - make-handoff-brief
+        - scan-project-debt
+  rovo:mcp:
+    - key: contextdebt-mcp
+      name: ContextDebt MCP
+      tools:
+        - score-issue
+        - make-handoff-brief
+        - scan-project-debt
+  action:
+    - key: score-issue
+      name: Score issue context
+      function: scoreIssueFn
+      actionVerb: GET
+      description: >
+        Returns a 0-100 context score for a Jira issue: owner, why, definition of
+        done, decision on record, linked context, due date, freshness, labels.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: The Jira issue key, for example OPS-42.
+    - key: make-handoff-brief
+      name: Make handoff brief
+      function: makeBriefFn
+      actionVerb: GET
+      description: >
+        Builds a markdown handoff brief for a Jira issue with decisions on record,
+        open risks, and a fix-before-handoff checklist.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: The Jira issue key, for example OPS-42.
+    - key: scan-project-debt
+      name: Scan project context debt
+      function: scanProjectFn
+      actionVerb: GET
+      description: >
+        Scans up to 50 open issues in a Jira project and reports average context
+        score, how many are in context debt, and the five worst issues.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: true
+          description: The Jira project key, for example OPS.
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: scoreIssueFn
+      handler: index.scoreIssue
+    - key: makeBriefFn
+      handler: index.makeHandoffBrief
+    - key: scanProjectFn
+      handler: index.scanProjectDebt
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+permissions:
+  scopes:
+    - read:jira-work
+    - storage:app
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  rovo:
+    tag: ctxdebt
+    description: Context scoring and handoff briefs for Jira issues
+    keywords: ["handoff", "context", "jira", "knowledge"]
+  # Placeholder — replaced by `forge register` with the real app id.
+  id: ari:cloud:ecosystem::app/00000000-0000-4000-8000-000000000000
