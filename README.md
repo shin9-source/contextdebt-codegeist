@@ -3,7 +3,7 @@
 **Knowledge walks out. Context stays.**
 
 Built for **Atlassian Codegeist 2026** · Category: *Apps for Business Teams* ·
-Bonus: *Best Agents (Rovo)* + *Best app with Atlassian MCP*.
+Bonus entered: *Best Agents (Rovo)* (MCP tools included via `rovo:mcp`).
 
 Half of Jira is memory living in one person's head. When that person rotates,
 goes on leave, or leaves, the work stalls — not because the code is missing,
