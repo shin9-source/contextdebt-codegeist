@@ -2,6 +2,7 @@ modules:
   jira:issuePanel:
     - key: contextdebt-panel
       resource: main
+      render: native
       resolver:
         function: resolver
       title: ContextDebt
@@ -9,13 +10,15 @@ modules:
   jira:globalPage:
     - key: contextdebt-global
       resource: main
+      render: native
       resolver:
         function: resolver
       title: ContextDebt — Handoff Radar
   rovo:agent:
     - key: contextdebt-agent
       name: ContextDebt Handoff Radar
-      description: Scores how much team context a Jira issue carries and writes the handoff brief before knowledge walks out the door.
+      description: Scores how much team context a Jira issue carries and writes the
+        handoff brief before knowledge walks out the door.
       prompt: |
         You are ContextDebt, a handoff radar for teams. When a user asks whether
         work can change hands, who holds the context, or what is missing before a
@@ -45,8 +48,9 @@ modules:
       function: scoreIssueFn
       actionVerb: GET
       description: >
-        Returns a 0-100 context score for a Jira issue: owner, why, definition of
-        done, decision on record, linked context, due date, freshness, labels.
+        Returns a 0-100 context score for a Jira issue: owner, why, definition
+        of done, decision on record, linked context, due date, freshness,
+        labels.
       inputs:
         issueKey:
           title: Issue key
@@ -58,8 +62,8 @@ modules:
       function: makeBriefFn
       actionVerb: GET
       description: >
-        Builds a markdown handoff brief for a Jira issue with decisions on record,
-        open risks, and a fix-before-handoff checklist.
+        Builds a markdown handoff brief for a Jira issue with decisions on
+        record, open risks, and a fix-before-handoff checklist.
       inputs:
         issueKey:
           title: Issue key
@@ -103,6 +107,9 @@ app:
   rovo:
     tag: ctxdebt
     description: Context scoring and handoff briefs for Jira issues
-    keywords: ["handoff", "context", "jira", "knowledge"]
-  # Placeholder — replaced by `forge register` with the real app id.
-  id: ari:cloud:ecosystem::app/00000000-0000-4000-8000-000000000000
+    keywords:
+      - handoff
+      - context
+      - jira
+      - knowledge
+  id: ari:cloud:ecosystem::app/05bb4df6-7dec-4699-92f7-8d3a8a5f16a0
